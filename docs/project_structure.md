@@ -59,6 +59,67 @@ enhanced_granger_analysis/
 
 `configuration/legacy.py` has been removed. `api/config_loader.py` only exposes compatibility imports. Removed shared `backends/models`, `backends/object_loaders`, and `backends/scikit` packages are not restored.
 
+## Rules for module boundaries
+
+Use the package responsibilities above to decide where code belongs, and
+[Execution Architecture](execution_architecture.md) for the standard workflow's
+concrete service flow. These rules guide new production code; existing modules
+may not all conform. Preserve existing behavior and avoid unrelated refactors;
+report relevant legacy violations to the user. For new code, follow these
+dependency rules:
+
+- Keep each capability with its owning package. In particular,
+  `configuration` describes and reads configuration but does not construct
+  backend components; `core` defines shared contracts and data but does not
+  coordinate analysis; `preprocessing` prepares data but does not build models
+  or evaluate results; `modeling` assembles and fits one model; `execution`
+  coordinates the workflow; and `results` owns snapshots and result evaluation,
+  not fitting.
+- Only `api` and `scripts` may import across package boundaries freely.
+  `execution` may import the packages needed to connect the documented standard
+  workflow. Other production packages may import their own submodules and
+  components from `core` and `utilities`, but must not import sibling packages.
+  Test modules may import the code under test. Keep dependencies acyclic;
+  shared contracts and implementations must not import their consumers.
+- Extend the existing shared contract or registry when it owns the behavior.
+  Reuse the contracts listed below and existing resolvers/registries; do not
+  create parallel model protocols, data artifacts, component registries, or
+  result containers for the same responsibility. Put a contract in `core`
+  only when it is genuinely shared across package boundaries.
+- Keep adjacent responsibilities distinct: `experiments` expands explicit
+  test cases and is not HPO; `hiperopt` remains separate from the standard
+  runner; backend packages implement the existing backend/model seams rather
+  than introducing another orchestration layer.
+- Before adding a cross-package dependency, identify the owning package and
+  contract on both sides. If the connection needs a new public contract, import
+  path, configuration field, or registry name, get approval first and update
+  its producers, consumers, boundary tests, and documentation together.
+
+## Implementation guidance
+
+- Keep configuration declarative and separate from runtime execution state for
+  substantial processes. Configuration describes choices and parameters;
+  execution objects own the work and its changing state. Avoid splitting
+  trivial behavior into paired objects without a clear responsibility.
+- Follow established ML-library conventions where applicable instead of
+  reimplementing common behavior. For scikit-learn-compatible components, use
+  its [estimator development conventions](https://scikit-learn.org/stable/developers/develop.html).
+  Prefer the selected backend's native objects and supported APIs; avoid
+  unnecessary dependencies on other ML libraries. Keep component boundaries
+  replaceable so standard implementations (for example, scalers) can be used
+  where they satisfy the existing contract.
+- When a capability has multiple interchangeable implementations (for
+  example, lag selectors or scalers), use the owning package's registry and
+  resolver pattern. Configuration should be able to select a registered
+  implementation by name and provide its parameters as data; do not require a
+  preconstructed implementation object when a name-and-parameters
+  configuration is sufficient. Extend an existing registry rather than
+  creating a parallel selection mechanism.
+- Prefer focused modules. Aim for fewer than 800 lines per source file; when a
+  file exceeds 1000 lines, consider splitting it along cohesive
+  responsibilities. These are review thresholds, not a reason to fragment
+  cohesive code or change unrelated legacy files.
+
 ## Existing shared contracts
 
 - `core/models/input_spec.py`: `ModelInputSpec`.

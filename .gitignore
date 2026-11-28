@@ -9,3 +9,4 @@ evn/
 .vscode/
 .idea/
 .venv/
+.copilot/

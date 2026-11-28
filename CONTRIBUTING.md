@@ -23,7 +23,10 @@ We strive to maintain a respectful and inclusive community. Please be considerat
 ## Development Guidelines
 - Ensure any code changes align with the library's goals of providing customizable Granger causality analysis.
 - Test your changes thoroughly before submitting.
-- Follow Python best practices and the existing code style.
+- Write code, comments, and documentation in English. Follow the project coding and module-boundary rules in [AGENTS.md](AGENTS.md) and [docs/project_structure.md](docs/project_structure.md), including the focused-file guidance and package import boundaries.
+- For ML components, follow the conventions of the relevant library where applicable. Prefer existing backend-native APIs and the project's registered component/resolver patterns over unnecessary dependencies or one-off implementations.
+- Existing code may predate these rules; keep contributions focused, avoid unrelated refactors, and report relevant legacy inconsistencies rather than silently expanding the change.
+- When using AI agents, provide them with the repository instructions and relevant project context. Consider installing applicable agent skills, such as [Matt Pocock's skills](https://github.com/mattpocock/skills), and review their proposed changes.
 - When you want to submit you change use pull request and remember to add a reviewer form reviewers list.
 - Describe shortly in pull request the changes you want to submitt. 
 

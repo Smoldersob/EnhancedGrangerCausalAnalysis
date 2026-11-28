@@ -17,15 +17,20 @@ This is a single-context repo; domain docs live in the root `GLOSSARY.md` and `d
 ### Scope and contracts
 
 - Read `docs/agents/project-context.md` for the validated domain model and current-versus-planned status before changing analysis behavior.
+- Before adding, moving, or connecting modules, follow the package ownership and dependency rules in [`docs/project_structure.md`](docs/project_structure.md); use [`docs/execution_architecture.md`](docs/execution_architecture.md) for the standard workflow's service flow.
 - Treat code as the source of truth for current behavior. Surface documentation conflicts and update relevant docs when behavior or public contracts change.
 - Preserve the existing major package structure and module responsibilities by default. Internal refactors are acceptable when behavior and contracts remain stable.
 - Public contracts include root exports, documented import paths, configuration schemas, and registry names. Get approval before changing them; when approved, update producers, consumers, boundary tests, and docs together.
 - Agents may make reversible, in-scope choices. Ask before changing result semantics, major data contracts, model/removal behavior, or resolving consequential ambiguity.
+- Follow the implementation and dependency rules in [`docs/project_structure.md`](docs/project_structure.md) for new code. Keep changes focused: legacy code may not yet comply, so do not refactor unrelated violations or large files; report relevant ones to the user.
+- Write all code, comments, and documentation in English. Follow applicable ML-library conventions and use existing backend-native APIs, contracts, registries, and resolvers rather than introducing unnecessary dependencies or parallel mechanisms.
+- Keep source files focused: aim for fewer than 800 lines and consider a cohesive split above 1000 lines. Treat these as review thresholds, not automatic refactoring triggers.
 
 ### Tests and documentation
 
 - Put tests under `enhanced_granger_analysis/tests/`. Test public behavior at the top level and internal behavior under module-named subdirectories. Internal tests supplement public-contract tests; do not bulk-migrate existing tests.
 - New test files use the package major/minor suffix (currently `_2_12`).
+- If an existing test for the target behavior uses a different package major/minor suffix, add a current-suffix test following the naming rules. Do not remove the old test unless the user approves its removal.
 - Keep docs concise and link to detailed references. Maintain module-specific registry catalogs in `docs/registries/` and the `docs/components_loading.md` overview.
 - Keep the public changelog to public-contract changes and registry additions/removals, not routine internal refactors or bug fixes.
 
