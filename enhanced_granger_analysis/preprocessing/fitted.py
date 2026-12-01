@@ -5,7 +5,7 @@ from __future__ import annotations
 from copy import deepcopy
 from dataclasses import dataclass
 from types import MappingProxyType
-from typing import Any, Mapping, Sequence
+from typing import TYPE_CHECKING, Any, Mapping, Sequence
 
 import numpy as np
 import pandas as pd
@@ -17,6 +17,9 @@ from ..core.exceptions import DataValidationError
 from ..preprocessing.lag.artifacts import LaggedData
 from .configuration.plan import FittingPlan
 from .splitting.scope import FitScope
+
+if TYPE_CHECKING:
+    from .pipeline import _PreparationLifecycle
 
 
 @dataclass(frozen=True)
@@ -58,14 +61,14 @@ class FittedPreprocessor:
     @classmethod
     def from_executor(
         cls,
-        executor: Any,
+        lifecycle: _PreparationLifecycle,
         plan: FittingPlan,
         scope: FitScope,
         training_data: PreparedData,
     ) -> "FittedPreprocessor":
-        state = executor.prepared_data_
-        if executor.data_list is None or state.lag_fitted is None:
-            raise RuntimeError("The preparation executor did not finish fitting.")
+        state = lifecycle.prepared_data_
+        if lifecycle.data_list is None or state.lag_fitted is None:
+            raise RuntimeError("The preparation lifecycle did not finish fitting.")
         if not isinstance(training_data, PreparedData):
             raise TypeError("training_data must be PreparedData.")
         final_lags = state.lag_fitted.final_lags
@@ -86,13 +89,13 @@ class FittedPreprocessor:
         return cls(
             plan=plan,
             scope=scope,
-            input_columns=tuple(executor.data_list[0].columns),
+            input_columns=tuple(lifecycle.data_list[0].columns),
             effective_roles=state.effective_roles,
             removed_variables=removed,
             feature_layout=training_data.feature_layout,
             base_mask=training_data.base_mask,
             _lag_fitted=deepcopy(state.lag_fitted),
-            _imputer=deepcopy(executor._fitted_imputer),
+            _imputer=deepcopy(lifecycle._fitted_imputer),
             _stationarity=deepcopy(state.stationarity_enforcer),
             _lag_engine=deepcopy(state.lag_engine),
             _x_scaler=deepcopy(state.x_scaler),

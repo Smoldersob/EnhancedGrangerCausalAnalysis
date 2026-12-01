@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Sequence
+from typing import TYPE_CHECKING, Sequence
 
 import pandas as pd
 
@@ -14,6 +14,9 @@ from .fitted import FittedPreprocessor
 from .splitting.scope import FitScope, FitSegment
 from .splitting import resolve_data_splitter
 from .sampling import sample_prepared_data
+
+if TYPE_CHECKING:
+    from .pipeline import _PreparationLifecycle
 
 
 def _frames(
@@ -72,6 +75,7 @@ def fit_preprocessor(
     frames: pd.DataFrame | Sequence[pd.DataFrame],
     *,
     scope: FitScope | None = None,
+    lifecycle: _PreparationLifecycle | None = None,
 ) -> tuple[FittedPreprocessor, PreparedData]:
     """Return fitted transform state and its separate prepared training result."""
     if not isinstance(plan, FittingPlan):
@@ -99,19 +103,23 @@ def fit_preprocessor(
     active_scope.select_frames(inputs)
 
     # Import lazily to keep planning independent of execution components.
-    from .pipeline import _PreparationExecutor
+    from .pipeline import _PreparationLifecycle
 
-    executor = _PreparationExecutor(config=plan.spec.config)
-    executor.fit(
+    active_lifecycle = (
+        _PreparationLifecycle(config=plan.spec.config)
+        if lifecycle is None
+        else lifecycle
+    )
+    active_lifecycle.fit(
         inputs,
         roles=plan.spec.requested_roles,
         scope=active_scope,
         variable_descriptions=plan.spec.variable_descriptions,
         apply_sampling=False,
     )
-    training_data = executor.prepared_data_.as_prepared_data()
+    training_data = active_lifecycle.prepared_data_.as_prepared_data()
     fitted = FittedPreprocessor.from_executor(
-        executor,
+        active_lifecycle,
         plan,
         active_scope,
         training_data,

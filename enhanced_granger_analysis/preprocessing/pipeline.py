@@ -42,8 +42,8 @@ def _to_dataframe_list(data: pd.DataFrame | Sequence[pd.DataFrame]) -> list[pd.D
     raise DataValidationError("data must be a DataFrame or a sequence of DataFrames")
 
 
-class _PreparationExecutor:
-    """Stage-by-stage preparation builder with a mutable workspace."""
+class _PreparationLifecycle:
+    """Run ordered preparation stages against one mutable fit workspace."""
 
     def __init__(
         self,
@@ -965,7 +965,7 @@ class _PreparationExecutor:
         scope: Optional[FitScope] = None,
         variable_descriptions: Optional[Mapping[str, VariableDescription]] = None,
         apply_sampling: bool = True,
-    ) -> "_PreparationExecutor":
+    ) -> "_PreparationLifecycle":
         self.set_data(data)
         self._fit_scope = scope
 
@@ -1008,9 +1008,8 @@ class _PreparationExecutor:
 class DataPreparer:
     """Public façade for plan → fit → transform preprocessing.
 
-    The historical stage methods remain delegated to a private executor for
-    migration compatibility; normal use should call :meth:`fit` once and
-    :meth:`transform` for subsequent datasets.
+    Explicit stage methods remain available for compatibility and share the
+    same lifecycle used by :meth:`fit` and :meth:`transform`.
     """
 
     def __init__(
@@ -1021,7 +1020,7 @@ class DataPreparer:
         if config is not None and config_overrides:
             raise ValueError("Use config or config_overrides, not both.")
         self.config = config or DataPreparationConfig(**config_overrides)
-        self._legacy_executor = _PreparationExecutor(config=self.config)
+        self._lifecycle = _PreparationLifecycle(config=self.config)
         self._fitted_preprocessor = None
         self._prepared_data = None
 
@@ -1037,9 +1036,16 @@ class DataPreparer:
 
         schema = SourceSchema.from_frames(data, policy=self.config.schema_policy)
         plan = plan_preparation(self.config, schema, roles)
-        fitted, result = fit_preprocessor(plan, data, scope=scope)
+        lifecycle = _PreparationLifecycle(config=plan.spec.config)
+        fitted, result = fit_preprocessor(
+            plan,
+            data,
+            scope=scope,
+            lifecycle=lifecycle,
+        )
 
         # Publish only after every fit stage and final artifact validation succeeds.
+        self._lifecycle = lifecycle
         self._fitted_preprocessor = fitted
         self._prepared_data = result
         return self
@@ -1110,13 +1116,13 @@ class DataPreparer:
 
     @property
     def workspace_(self):
-        """Return the separate legacy workspace for explicit staged calls."""
-        return self._legacy_executor.prepared_data_
+        """Return the mutable workspace owned by the preparation lifecycle."""
+        return self._lifecycle.prepared_data_
 
     def __getattr__(self, name: str):
         if name.startswith("_"):
             raise AttributeError(name)
-        return getattr(self._legacy_executor, name)
+        return getattr(self._lifecycle, name)
 
 
 __all__ = ["DataPreparationConfig", "DataPreparer"]

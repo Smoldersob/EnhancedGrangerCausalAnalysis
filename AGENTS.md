@@ -29,7 +29,7 @@ This is a single-context repo; domain docs live in the root `GLOSSARY.md` and `d
 ### Tests and documentation
 
 - Put tests under `enhanced_granger_analysis/tests/`. Test public behavior at the top level and internal behavior under module-named subdirectories. Internal tests supplement public-contract tests; do not bulk-migrate existing tests.
-- New test files use the package major/minor suffix (currently `_2_12`).
+- New test files use the package major/minor suffix (currently `_3_0`).
 - If an existing test for the target behavior uses a different package major/minor suffix, add a current-suffix test following the naming rules. Do not remove the old test unless the user approves its removal.
 - Keep docs concise and link to detailed references. Maintain module-specific registry catalogs in `docs/registries/` and the `docs/components_loading.md` overview.
 - Keep the public changelog to public-contract changes and registry additions/removals, not routine internal refactors or bug fixes.
