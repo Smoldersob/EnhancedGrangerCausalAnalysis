@@ -1,6 +1,7 @@
 # Preserving Source Lineage for Dropped-Row Fragments
 
 Type: grilling
+Status: resolved
 
 ## Confirmed constraints
 
@@ -12,3 +13,8 @@ Type: grilling
 
 What exact source-correspondence artifact should connect each resulting run to `FitScope`, split membership, and result provenance?
 
+## Answer
+
+Introduce an immutable `SourceRun` (`dataset_index`, row positions, index labels) created by `DropRowsImputer` for each contiguous run of complete rows. `FitScope` is built from `SourceRun` values, and `LagSegmentInfo`, split membership and result provenance refer to them. `FitSegment` row bounds are insufficient because runs after dropping are not rectangular ranges. Lag history never crosses a gap.
+
+Runs too short for lag history yield no rows. Skipped runs are recorded in provenance with a reason and reported as a warning. An error occurs only if no usable rows remain.

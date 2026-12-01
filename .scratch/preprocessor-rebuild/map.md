@@ -23,6 +23,13 @@ A decision-ready, implementation-oriented specification for rebuilding the prepr
 ## Decisions so far
 
 - [Defining Configuration-Backed Relation Declarations](./issues/01-defining-relation-declarations.md): Separate lag-selection relations from weight constraints; define registered process forms, structured algebraic declarations, and policy-scoped validation.
+- [Defining the Ordered Policy Change Protocol](./issues/02-defining-the-policy-change-protocol.md): Policies only propose; an executor merges and applies atomically. Simplify `StructuralLagConstraints` to base, required and forbidden lags; overrides stay separate.
+- [Defining Removal and Restoration Metadata](./issues/03-defining-removal-and-restoration-metadata.md): Add `policy` reason and `policy_info` keyed by policy; restoration ignores it.
+- [Defining Shared Signal Metadata Contracts](./issues/04-defining-shared-signal-metadata.md): `signal_types`, `process_roles`, `lag_relations` in `PreparedData`, `value_types` in `ModelInputSpec`, `SignalMetadata` replaces `component_info`.
+- [Defining One-Hot Feature Layout](./issues/05-defining-one-hot-feature-layout.md): Separate fitted encoder, full encoding, channel as `component`, one cause slice per signal.
+- [Preserving Fragment Source Lineage](./issues/06-preserving-fragment-source-lineage.md): `SourceRun` links fit scope, split and provenance.
+- [Defining Walk-Forward Preparation Folds](./issues/07-defining-walk-forward-preparation-folds.md): `PreparationFold`, two fold modes, original assignment preserved with a drop warning.
+- [Defining String-Based Algebraic Relation Syntax](./issues/08-defining-string-based-algebraic-relation-syntax.md): Deferred; idea recorded.
 
 ## Not yet specified
 
