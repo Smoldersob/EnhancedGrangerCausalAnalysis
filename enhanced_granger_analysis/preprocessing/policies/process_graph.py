@@ -31,14 +31,14 @@ from dataclasses import dataclass
 from types import MappingProxyType
 from typing import TypeAlias
 
-from ...core.data.analysis_roles import VariableRoles
+from ...core.signals.analysis_roles import VariableRoles
 from ...core.data.relations import (
     AlgebraicRelation,
     AlgebraicRelationEvidence,
     ProcessRelation,
     RelationPolicyDecision,
 )
-from ...core.data.variables import ProcessRole, VariableDescription
+from ...core.signals.singal_info import ProcessRole, VariableDescription
 
 
 _REGULATOR_ROLES = frozenset(

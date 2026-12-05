@@ -3,7 +3,8 @@ from typing import Mapping
 
 import numpy as np
 
-from ...data.feature_layout import FeatureLayout, binary_mask, validate_names
+from ...data.feature_layout import FeatureLayout
+from ...validation import binary_mask, validate_names
 
 
 @dataclass(frozen=True, eq=False)

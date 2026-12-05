@@ -3,7 +3,7 @@ from dataclasses import dataclass
 import numpy as np
 from numpy.typing import NDArray
 
-from ...data.feature_layout import binary_mask
+from ...validation import binary_mask
 from ...exceptions import ConstraintConfigurationError
 
 

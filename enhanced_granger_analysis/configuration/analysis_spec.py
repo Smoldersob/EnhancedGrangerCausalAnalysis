@@ -9,7 +9,7 @@ from .model_search_spec import ModelSearchSpec
 from ..core.exceptions import DataValidationError
 
 from ..preprocessing.pipeline import DataPreparationConfig
-from ..core.data.analysis_roles import VariableRoles
+from ..core.signals.analysis_roles import AnalyticalRoles
 
 from ..backends import BackendFactory
 
@@ -37,10 +37,10 @@ def _default_preparation() -> DataPreparationConfig:
     )
 
 
-def _empty_roles() -> VariableRoles:
+def _empty_roles() -> AnalyticalRoles:
     """Leave role defaults to the existing preparation pipeline."""
 
-    return VariableRoles(
+    return AnalyticalRoles(
         effects=(),
         causes=(),
         tested_causes=(),
@@ -58,7 +58,7 @@ class AnalysisSpec:
     preparation: DataPreparationConfig = field(
         default_factory=_default_preparation
     )
-    roles: VariableRoles = field(
+    roles: AnalyticalRoles = field(
         default_factory=_empty_roles
     )
     modeling: ModelingSpec = field(
@@ -167,7 +167,7 @@ class AnalysisSpec:
             preparation=DataPreparationConfig(
                 **preparation_values
             ),
-            roles=VariableRoles(
+            roles=AnalyticalRoles(
                 effects=_role_names(config.get("effects")),
                 causes=_role_names(config.get("causes")),
                 tested_causes=_role_names(

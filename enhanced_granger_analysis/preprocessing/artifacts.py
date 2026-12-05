@@ -4,12 +4,12 @@ from typing import Any, Optional
 
 import numpy as np
 
-from ..core.data.analysis_roles import VariableRoles
+from ..core.signals.analysis_roles import VariableRoles
 from ..core.data.feature_layout import FeatureLayout
 from ..core.data.prepared import PreparedData
 from ..core.data.provenance import LagSegmentInfo, RemovedVariable
 from ..core.data.split import DataSplit
-from ..core.data.variables import VariableDescription
+from ..core.signals.singal_info import VariableDescription
 from ..core.exceptions import DataValidationError
 
 

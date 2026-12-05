@@ -15,10 +15,10 @@ import numpy as np
 import pandas as pd
 from pandas.api.types import is_bool_dtype, is_complex_dtype, is_numeric_dtype
 
-from ..core.data.analysis_roles import VariableRoles
+from ..core.signals.analysis_roles import VariableRoles
 from ..core.data.provenance import RemovedVariable
 from ..core.data.relations import AlgebraicRelation, AlgebraicTerm
-from ..core.data.variables import ProcessRole, VariableDescription
+from ..core.signals.singal_info import ProcessRole, VariableDescription
 from ..core.exceptions import DataValidationError
 from .contracts import (
     DiagnosticFact,

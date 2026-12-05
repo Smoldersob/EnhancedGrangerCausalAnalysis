@@ -9,8 +9,8 @@ from typing import Mapping, Sequence
 
 import pandas as pd
 
-from ...core.data.analysis_roles import VariableRoles
-from ...core.data.variables import ValueType, VariableDescription
+from ...core.signals.analysis_roles import VariableRoles
+from ...core.signals.singal_info import ValueType, VariableDescription
 from ...core.exceptions import DataValidationError
 from .preparation import DataPreparationConfig
 

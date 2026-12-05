@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING, Sequence
 
 import pandas as pd
 
-from ..core.data.analysis_roles import VariableRoles
+from ..core.signals.analysis_roles import VariableRoles
 from ..core.data.prepared import PreparedData
 from ..core.exceptions import DataValidationError
 from .configuration.plan import FittingPlan

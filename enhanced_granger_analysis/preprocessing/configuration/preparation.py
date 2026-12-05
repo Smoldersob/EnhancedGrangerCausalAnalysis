@@ -1,7 +1,7 @@
 from dataclasses import dataclass, field
 from typing import Any, Mapping, Optional
 
-from ...core.data.variables import ValueType, VariableDescription
+from ...core.signals.singal_info import ValueType, VariableDescription
 
 from ...preprocessing.missing import BaseImputer
 from ...preprocessing.sampling import NoSampling, SamplingStrategy

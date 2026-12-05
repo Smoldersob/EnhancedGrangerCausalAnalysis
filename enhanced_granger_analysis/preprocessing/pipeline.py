@@ -22,8 +22,8 @@ from .lag.artifacts import LaggedData
 from .missing import BaseImputer
 from .artifacts import _PreparationState
 from ..core.data.provenance import RemovedVariable
-from ..core.data.analysis_roles import VariableRoles
-from ..core.data.variables import VariableDescription
+from ..core.signals.analysis_roles import VariableRoles
+from ..core.signals.singal_info import VariableDescription
 from ..core.data.feature_layout import FeatureLayout
 from ..core.data.split import DataSplit as CoreDataSplit
 from .sampling import NoSampling, SamplingStrategy

@@ -1,1 +1,1 @@
-The last version of library, for which all tests were done was *2.12.2*. For it  914 passed, 2 skipped, 46 warnings, but we did not cause errors. All were done in 51.87 s. We don't promise that all tests will pass in future versions until we will have more time to test them.
+The last version of library, for which all tests were done was *TO BE ADDED*. For it  ... passed, ... skipped, ... warnings, but we did not cause errors. All were done in ... s. We don't promise that all tests will pass in future versions until we will have more time to test them.

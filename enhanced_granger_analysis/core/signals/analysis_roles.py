@@ -2,7 +2,7 @@ from dataclasses import dataclass
 
 
 @dataclass(frozen=True)
-class VariableRoles:
+class AnalyticalRoles:
     """Participation of variables in one concrete Granger analysis."""
 
     effects: tuple[str, ...]
@@ -13,6 +13,3 @@ class VariableRoles:
         object.__setattr__(self, "effects", tuple(self.effects))
         object.__setattr__(self, "causes", tuple(self.causes))
         object.__setattr__(self, "tested_causes", tuple(self.tested_causes))
-
-
-AnalyticalRoles = VariableRoles

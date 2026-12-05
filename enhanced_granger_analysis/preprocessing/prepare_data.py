@@ -4,9 +4,9 @@ from typing import Any, Mapping, Optional, Sequence
 from .missing import BaseImputer
 from .sampling import NoSampling, SamplingStrategy
 
-from ..core.data.analysis_roles import VariableRoles
+from ..core.signals.analysis_roles import VariableRoles
 from ..core.data.prepared import PreparedData
-from ..core.data.variables import ValueType, VariableDescription
+from ..core.signals.singal_info import ValueType, VariableDescription
 
 
 def prepare_data(

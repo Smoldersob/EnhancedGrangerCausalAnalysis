@@ -17,7 +17,7 @@ from numpy.typing import NDArray
 if TYPE_CHECKING:
     from ..core.data.prepared import PreparedData
     from ..core.data.provenance import RemovedVariable
-    from ..core.data.analysis_roles import VariableRoles
+    from ..core.signals.analysis_roles import VariableRoles
 
 from .causality_matrix import CausalityMatrix
 from .restoration import restore_removed_matrix

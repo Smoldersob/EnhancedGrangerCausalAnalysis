@@ -10,7 +10,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any, Mapping, Protocol
 
-from ..core.data.analysis_roles import VariableRoles
+from ..core.signals.analysis_roles import VariableRoles
 from .splitting.scope import FitScope
 
 
